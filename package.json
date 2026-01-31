@@ -1,0 +1,13 @@
+{
+  "name": "coop-vibe-code",
+  "version": "1.0.0",
+  "description": "Multiplayer split-screen vibe coding — like Halo 3 couch co-op, but for code",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

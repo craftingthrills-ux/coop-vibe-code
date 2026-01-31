@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coop Vibe Code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Join Screen / Lobby -->
+  <div id="lobby" class="lobby">
+    <div class="lobby-card">
+      <div class="lobby-logo">
+        <span class="logo-icon">&lt;/&gt;</span>
+        <h1>COOP VIBE CODE</h1>
+        <p class="tagline">split-screen coding with friends</p>
+      </div>
+      <div class="lobby-form">
+        <label for="player-name">YOUR GAMERTAG</label>
+        <input type="text" id="player-name" placeholder="Enter your name..." maxlength="20" autofocus>
+        <button id="join-btn" class="btn-join">JOIN SESSION</button>
+      </div>
+      <div class="lobby-players">
+        <p class="lobby-players-label">PLAYERS IN LOBBY</p>
+        <div id="lobby-roster"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Split-Screen Interface -->
+  <div id="app" class="app hidden">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="logo-small">&lt;/&gt;</span>
+        <span class="title">COOP VIBE CODE</span>
+      </div>
+      <div class="top-bar-center">
+        <div id="player-roster" class="player-roster"></div>
+      </div>
+      <div class="top-bar-right">
+        <select id="language-select" class="lang-select">
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="typescript">TypeScript</option>
+          <option value="rust">Rust</option>
+          <option value="go">Go</option>
+        </select>
+        <button id="run-btn" class="btn-run" title="Run code (Ctrl+Enter)">&#9654; RUN</button>
+      </div>
+    </header>
+
+    <!-- Split Screen Area -->
+    <div class="split-screen">
+      <!-- Main Editor (Your Screen) -->
+      <div class="main-panel">
+        <div class="panel-header">
+          <span class="panel-player-dot" id="my-dot"></span>
+          <span class="panel-player-name" id="my-name">You</span>
+          <span class="panel-badge">PRIMARY</span>
+          <span class="panel-language" id="my-language">javascript</span>
+        </div>
+        <div class="editor-wrap">
+          <div class="line-numbers" id="main-line-numbers"></div>
+          <textarea id="main-editor" class="code-editor" spellcheck="false" placeholder="// Start vibing..."></textarea>
+          <pre class="syntax-overlay" id="main-syntax"></pre>
+        </div>
+      </div>
+
+      <!-- Friends Panels (Right Side) -->
+      <div class="friends-strip" id="friends-strip">
+        <div class="friends-empty">
+          <p>Waiting for friends to join...</p>
+          <p class="hint">Share the server URL</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Console + Chat -->
+    <div class="bottom-bar">
+      <div class="console-panel">
+        <div class="panel-header">
+          <span class="panel-icon">&#9654;</span>
+          <span>SHARED CONSOLE</span>
+          <button id="clear-console" class="btn-clear">CLEAR</button>
+        </div>
+        <div class="console-output" id="console-output">
+          <div class="console-line system">Session started. Run code to see output here.</div>
+        </div>
+      </div>
+      <div class="chat-panel">
+        <div class="panel-header">
+          <span class="panel-icon">&#9993;</span>
+          <span>PARTY CHAT</span>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-wrap">
+          <input type="text" id="chat-input" class="chat-input" placeholder="Say something..." maxlength="500">
+          <button id="chat-send" class="btn-send">SEND</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
